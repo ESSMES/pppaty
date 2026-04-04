@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全网内容智能下载器</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 背景粒子 -->
+  <div class="bg-gradient"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🌐</span>
+        <div>
+          <h1>全网内容下载器</h1>
+          <p>输入关键词，自动搜索全网优质内容并分类下载</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- 搜索卡片 -->
+    <div class="search-card glass">
+      <div class="type-tabs">
+        <button class="tab-btn active" data-type="image">
+          <span class="tab-icon">🖼️</span> 图片
+        </button>
+        <button class="tab-btn" data-type="music">
+          <span class="tab-icon">🎵</span> 音乐
+        </button>
+        <button class="tab-btn" data-type="video">
+          <span class="tab-icon">🎬</span> 视频
+        </button>
+        <button class="tab-btn" data-type="document">
+          <span class="tab-icon">📄</span> 文档
+        </button>
+      </div>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          id="keywordInput"
+          placeholder="输入要下载的内容，例如：风景照片、古典音乐、Python教程..."
+          autocomplete="off"
+        />
+        <button class="search-btn" id="previewBtn" title="预览搜索结果">
+          🔍 预览
+        </button>
+        <button class="download-btn" id="downloadBtn" title="一键搜索并下载">
+          ⬇️ 下载
+        </button>
+      </div>
+
+      <div class="options-row">
+        <div class="option-group">
+          <label>下载数量</label>
+          <div class="count-selector">
+            <button class="count-btn" data-count="5">5</button>
+            <button class="count-btn active" data-count="10">10</button>
+            <button class="count-btn" data-count="20">20</button>
+            <button class="count-btn" data-count="50">50</button>
+          </div>
+        </div>
+        <div class="option-group">
+          <label>保存目录</label>
+          <input type="text" id="dirInput" placeholder="默认: ~/Downloads/WebDownloader" class="dir-input" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 预览区 -->
+    <div class="preview-section" id="previewSection" style="display:none">
+      <div class="section-header">
+        <h2 id="previewTitle">搜索结果预览</h2>
+        <button class="close-btn" id="closePreview">✕</button>
+      </div>
+      <div class="results-grid" id="resultsGrid"></div>
+      <div class="preview-actions">
+        <button class="btn-primary" id="downloadAllBtn">⬇️ 全部下载</button>
+      </div>
+    </div>
+
+    <!-- 下载任务面板 -->
+    <div class="task-panel" id="taskPanel" style="display:none">
+      <div class="section-header">
+        <h2>📋 下载任务</h2>
+        <button class="clear-btn" id="clearTasks">清空记录</button>
+      </div>
+      <div id="taskList"></div>
+    </div>
+
+    <!-- 历史任务 -->
+    <div class="history-panel" id="historyPanel">
+      <div class="section-header">
+        <h2>🕘 历史记录</h2>
+        <button class="refresh-btn" id="refreshHistory">刷新</button>
+      </div>
+      <div id="historyList">
+        <p class="empty-hint">暂无下载记录</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全局 Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
